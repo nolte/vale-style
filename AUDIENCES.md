@@ -41,7 +41,7 @@ peripheral). A whole category is marked `none — <reason>` when it does not app
 
 ### Operators
 
-- **nolte (repository maintainer)** — _category_: operator · _surface_: GitHub Releases UI, `Taskfile.yml`, `.github/workflows/release-*` · _expects_: runnable `task build` / `task test` / `task docs`; reproducible release cuts via release-drafter → `release-cd-archive.yml`; predictable SemVer bumps · _status_: `assumed` · _criticality_: primary
+- **nolte (repository maintainer)** — _category_: operator · _surface_: GitHub Releases UI, `Taskfile.yml`, `.github/workflows/release-*` · _expects_: runnable `task build` / `task test` / `task docs`; reproducible release cuts via release-drafter → `release-publish.yml`; predictable SemVer bumps · _status_: `assumed` · _criticality_: primary
   - Open questions: none beyond ordinary release hygiene.
 - **GitHub Actions runners / platform** — _category_: operator · _surface_: workflow YAML, reusable workflows pinned to `nolte/gh-plumbing@v1.1.19` · _expects_: stable pinned versions, deterministic builds, no unpinned actions · _status_: `assumed` · _criticality_: secondary
   - Open questions: none.

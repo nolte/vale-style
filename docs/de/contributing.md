@@ -60,7 +60,7 @@ Sie führen `check-yaml`, `end-of-file-fixer` und `trailing-whitespace` aus — 
 Releases werden über GitHub Releases veröffentlicht:
 
 1. Release-Drafter pflegt einen Release-Entwurf auf `main`, während PRs gemergt werden.
-2. Das Veröffentlichen des Entwurfs löst `.github/workflows/release-cd-archive.yml` aus, das `nolte-styles.zip` mit `task build` baut und an das Release anhängt.
+2. `.github/workflows/release-publish.yml` baut `nolte-styles.zip` mit `task build`, bescheinigt die Build-Herkunft, hängt das Archiv an den Entwurf an und veröffentlicht ihn danach. Ein heruntergeladenes Archiv lässt sich mit `gh attestation verify nolte-styles.zip -R nolte/vale-style` prüfen.
 3. `release-cd-deliver-docs.yml` veröffentlicht die aktualisierte MkDocs-Seite.
 
 Es gibt keine Versionsdatei im Repo — der Release-Tag *ist* die Version.

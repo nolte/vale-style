@@ -14,13 +14,40 @@ on:
         type: boolean
         default: false
 
+# Workflow level is the minimum; write scopes are granted per job.
+permissions:
+  contents: read
+
 jobs:
-  publish:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@v1.1.19
+  # Builds nolte-styles.zip with `task build` at the draft's target commit,
+  # attests its build provenance and attaches it to the draft. Publish runs
+  # only after it, so the release never appears public without its asset.
+  # All three write scopes are required: without them the run doesn't start.
+  archive:
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-archive.yml@e8f19ca0dcab1b259c645cc18895efe5c2f51495 # v3.0.0
     with:
       tag: ${{ inputs.tag }}
+      task-target: build
+      assets: |
+        build/nolte-styles.zip
+      dry-run: ${{ inputs.dry_run }}
+
+  publish:
+    needs: archive
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@v3.0.0
+    with:
+      tag: ${{ needs.archive.outputs.tag }}
+      # Publish refuses when the draft target is no longer the commit the
+      # archive was built from.
+      expected-target-sha: ${{ needs.archive.outputs.target-sha }}
       dry_run: ${{ inputs.dry_run }}
       app-id: ${{ vars.PORTFOLIO_APP_ID }}
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
       app-private-key: ${{ secrets.PORTFOLIO_APP_PRIVATE_KEY }}
+    permissions:
+      contents: write
