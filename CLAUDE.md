@@ -33,7 +33,7 @@ Prefer the Taskfile targets over the raw commands; CI and local runs stay in syn
 
 ## Build the archive locally
 
-`task build` is the shorthand, and the release workflow (`.github/workflows/release-cd-archive.yml`) runs it too. Raw form for reference (mirrors the `build` task in `Taskfile.yml`):
+`task build` is the shorthand, and the release workflow (`.github/workflows/release-publish.yml`) runs it too. Raw form for reference (mirrors the `build` task in `Taskfile.yml`):
 
 ```sh
 rm -rf ./build/nolte-styles ./build/nolte-styles.zip
@@ -65,7 +65,7 @@ All heavy lifting is delegated to reusable workflows in `nolte/gh-plumbing` (all
 
 - `build-static-tests.yaml` — pre-commit, Trivy, chain-bench on every push.
 - `spelling.yaml` — runs Vale against the PR using this package's own vocab.
-- `release-drafter.yml` + `release-cd-archive.yml` — release-drafter maintains the draft; publishing it triggers `release-cd-archive.yml`, which builds via `task build` and attaches `nolte-styles.zip` with `gh release upload`, never rewriting the release notes and refusing to replace an existing asset. Version bumps happen by publishing a release, not by editing a file.
+- `release-drafter.yml` + `release-publish.yml` — release-drafter maintains the draft; `release-publish.yml` first calls `reusable-release-archive.yml`, which builds via `task build`, attests the build provenance of `nolte-styles.zip` and attaches it to the draft, and only then publishes. The archive is never attached to an already published release, and the release notes are never rewritten. Version bumps happen by publishing a release, not by editing a file.
 - `release-cd-deliver-docs.yml` — publishes the MkDocs site.
 - `release-cd-refresh-master.yml` / `automerge.yaml` — branch hygiene; `develop` is the default working branch, `main` is the release target.
 

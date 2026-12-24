@@ -60,7 +60,7 @@ They run `check-yaml`, `end-of-file-fixer`, and `trailing-whitespace` — the sa
 Releases are cut through GitHub Releases:
 
 1. Release-drafter maintains a draft release on `main` as PRs merge.
-2. Publishing the draft triggers `.github/workflows/release-cd-archive.yml`, which builds `nolte-styles.zip` with `task build` and attaches it to the release.
+2. Running `.github/workflows/release-publish.yml` builds `nolte-styles.zip` with `task build`, attests its build provenance, attaches it to the draft, and then publishes the draft. Check a downloaded archive with `gh attestation verify nolte-styles.zip -R nolte/vale-style`.
 3. `release-cd-deliver-docs.yml` publishes the updated MkDocs site.
 
 There is no version file in the repo — the release tag *is* the version.
