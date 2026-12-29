@@ -13,3 +13,5 @@ allow:
   Gemma: the model family; lowercase "gemma" is rare in technical prose
   Renovate: the dependency bot; its CLI name stays lowercase inside code spans
   Tailwind: the CSS framework; lowercase "tailwind" is rare in technical prose
+  Protobuf: the serialization format; lowercase "protobuf" names packages and CLIs and stays inside code spans
+  SemVer: the versioning scheme's own casing; lowercase "semver" names packages and stays inside code spans
