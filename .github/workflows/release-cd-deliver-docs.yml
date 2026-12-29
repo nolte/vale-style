@@ -5,7 +5,7 @@ on:
 
 jobs:
   publish_docs:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
     permissions:

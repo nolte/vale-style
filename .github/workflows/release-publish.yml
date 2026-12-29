@@ -38,7 +38,7 @@ jobs:
 
   publish:
     needs: archive
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
     with:
       tag: ${{ needs.archive.outputs.tag }}
       # Publish refuses when the draft target is no longer the commit the

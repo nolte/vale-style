@@ -19,7 +19,7 @@ on:
 
 jobs:
   automerge:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-automerge.yaml@v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-automerge.yaml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
     with:
       app-id: ${{ vars.PORTFOLIO_APP_ID }}
     secrets:
