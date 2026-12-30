@@ -54,7 +54,7 @@ peripheral). A whole category is marked `none — <reason>` when it does not app
   - Open questions: none.
 - **Claude Code agents / skills** (`prose-vale-curator`, `vocab-drift-audit` from `claude-shared`) — _category_: contributor · _surface_: skill invocations against `src/styles/.../accept.txt`, `.claude/settings.json` permission allowlist · _expects_: writable vocabulary files, PR flow against `develop`, curation specs under `spec/` to ground decisions · _status_: `assumed` · _criticality_: primary
   - Open questions: which skills should be allow-listed without per-call prompts, and which require a confirm step (per `permission-allowlist-maintain`)?
-- **External contributors** — _category_: contributor · _surface_: GitHub PRs, `docs/en/contributing.md`, issue templates · _expects_: documented accept / reject rules (specs under `spec/`), traceable CI checks (Vale, Trivy, chain-bench, MkDocs `--strict`) · _status_: `assumed` · _criticality_: secondary
+- **External contributors** — _category_: contributor · _surface_: GitHub PRs, `docs/en/contributing.md`, issue templates · _expects_: documented accept / reject rules (specs under `spec/`), traceable CI checks (pre-commit, Vale, Trivy, MkDocs `--strict`) · _status_: `assumed` · _criticality_: secondary
   - Open questions: is external contribution actively solicited, or only opportunistically accepted?
 
 ### Governing parties

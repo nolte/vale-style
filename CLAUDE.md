@@ -63,7 +63,7 @@ mkdocs serve
 
 All heavy lifting is delegated to reusable workflows in `nolte/gh-plumbing` (pinned by commit SHA with the release tag as a comment; Renovate bumps them):
 
-- `build-static-tests.yaml` — pre-commit, `mkdocs build --strict`, Trivy, and chain-bench on every pull request and on pushes to `develop`.
+- `build-static-tests.yaml` — pre-commit, `mkdocs build --strict`, and Trivy on every pull request and on pushes to `develop`; chain-bench too, except on fork pull requests. The checks `develop` requires are declared in `.github/settings.yml`; renaming a job changes its check name there.
 - `spelling.yaml` — runs Vale against the PR using this package's own vocab.
 - `release-drafter.yml` + `release-publish.yml` — release-drafter maintains the draft; `release-publish.yml` first calls `reusable-release-archive.yml`, which builds via `task build`, attests the build provenance of `nolte-styles.zip` and attaches it to the draft, and only then publishes. The archive is never attached to an already published release, and the release notes are never rewritten. Version bumps happen by publishing a release, not by editing a file.
 - `release-cd-deliver-docs.yml` — publishes the MkDocs site.
