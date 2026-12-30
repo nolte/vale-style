@@ -8,3 +8,27 @@ repository:
   description: Collection of Reusable vale-style
   homepage: https://nolte.github.io/vale-style
   topics: vale
+
+branches:
+  # The commons declare no branch protection, so this is the complete payload.
+  # A context is "<caller job id> / <job name in the reusable workflow>";
+  # renaming a job in build-static-tests.yaml or spelling.yaml changes it, and
+  # develop then waits for a check that never reports.
+  # `chain-bench / Chain Bench` is left out on purpose: it is skipped on fork
+  # pull requests, which would block them.
+  #
+  # The Settings App applies this file only on a push to develop that touches
+  # it, and a failed run is silent. Verify the result through the API:
+  #   gh api repos/nolte/vale-style/branches/develop/protection
+  - name: develop
+    protection:
+      required_pull_request_reviews: null
+      required_status_checks:
+        strict: true
+        contexts:
+          - static / Static CI Tests
+          - docs / MkDocs Build
+          - security / Build
+          - spelling / runner / vale
+      enforce_admins: true
+      restrictions: null
