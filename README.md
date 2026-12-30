@@ -48,7 +48,7 @@ BasedOnStyles = Vale, nolte-styles
 Pin a specific version if you prefer reproducible builds — the current tag is shown by the badge [![GitHub LatestRelease](https://img.shields.io/github/release/nolte/vale-style.svg)](https://GitHub.com/nolte/vale-style):
 
 ```ini
-Packages = https://github.com/nolte/vale-style/releases/download/v0.1.14/nolte-styles.zip
+Packages = https://github.com/nolte/vale-style/releases/download/v0.2.2/nolte-styles.zip
 ```
 
 Then sync and lint:
@@ -85,7 +85,7 @@ Curation rules for the vocabularies and for the `nolte-styles` placeholder style
 
 ## Releases
 
-Publishing a GitHub Release triggers the archive workflow, which attaches `nolte-styles.zip` to the release. Version bumps happen by cutting a release — there is no version file to edit.
+Running `.github/workflows/release-publish.yml` for the open release draft builds `nolte-styles.zip`, attests its build provenance, attaches it to the draft, and only then publishes the release. Version bumps happen by cutting a release — there is no version file to edit.
 
 ## License
 

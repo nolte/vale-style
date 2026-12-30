@@ -7,7 +7,7 @@ Status: Entwurf
 Dieses Repository erzeugt genau ein Artefakt, `nolte-styles.zip`, das nachgelagerte Projekte als Vale-`Packages`-Eintrag konsumieren. Jede Änderung an einem Vocabulary oder Style wirkt sich beim nächsten Release auf jedes konsumierende Repo aus. Ohne dokumentierten Pflegeprozess treten diese wiederkehrenden Probleme auf:
 
 - Einträge sammeln sich stückweise, überschneiden sich zwischen Gruppen oder überdecken echte Tippfehler, die Vale melden sollte.
-- Die Vocabulary-Gruppen auf der Platte driften gegen die Beschreibung in `README.md` und `docs/vocabularies.md` — so geschehen, als `claude-shared` in der Doku auftauchte, obwohl es bereits wieder in `technical` aufgegangen war.
+- Die Vocabulary-Gruppen auf der Platte driften gegen die Beschreibung in `README.md` und `docs/{en,de}/vocabularies.md` — so geschehen, als `claude-shared` in der Doku auftauchte, obwohl es bereits wieder in `technical` aufgegangen war.
 - Das Verzeichnis `src/styles/nolte-styles/` ist über `BasedOnStyles` bereits eingebunden, enthält aber nur eine `.keep`-Datei; unklar bleibt, unter welchen Bedingungen die erste echte Regel dort landen darf.
 - Ein Begriff kann von einem Vocabulary akzeptiert sein, ohne je für Leser definiert zu werden: Das Glossar (`docs/en/glossary.md` und `docs/de/glossary.md`) driftet stillschweigend hinter `accept.txt` her — so geschehen, als in einem PR hinzugefügte Einträge im nächsten nur teilweise abgedeckt wurden.
 - Ein Eintrag kann korrekte Prosa in jedem Consumer brechen: Vale macht aus jedem `accept.txt`-Eintrag eine `Vale.Terms`-Ersetzung, die jeden Treffer ohne Beachtung der Groß-/Kleinschreibung meldet, der von der akzeptierten Form abweicht. v0.2.0 lieferte `REST` und `mS` aus, die die gewöhnlichen Wörter „rest" und „ms" meldeten, sowie die kollidierenden Paare `kamerplanter` / `Kamerplanter('?s)?` und `[Tt]odo` / `TODOs?`, bei denen ein Eintrag eine Form meldet, die der andere akzeptiert (nolte/vale-style#40). Dieselbe Ersetzung meldete großgeschriebene Satzanfänge kleingeschriebener Einträge (`cron` meldete „Cron jobs run nightly.") und großgeschriebene gewöhnliche Wörter (`MRs` meldete „Mrs"). Das eigene `vale .` dieses Repos blieb grün, weil seine Doku diese Wörter nie in Prosa verwendet.
@@ -18,7 +18,7 @@ Diese Spec definiert den Pflegeprozess, damit das ausgelieferte Paket über alle
 
 - Jeder Vocabulary-Gruppe einen eindeutigen, dokumentierten Scope geben, damit jeder Begriff genau eine richtige Heimat hat.
 - Eintrags-Konventionen (Regex-Form, Groß-/Kleinschreibung, Zusammenfassen verwandter Formen) festhalten, die ein Reviewer ohne Raten prüfen kann.
-- Den Stand auf der Platte, `README.md` und `docs/vocabularies.md` strukturell synchron halten — eine Gruppe existiert in allen drei Quellen oder in keiner.
+- Den Stand auf der Platte, `README.md` und `docs/{en,de}/vocabularies.md` strukturell synchron halten — eine Gruppe existiert in allen drei Quellen oder in keiner.
 - Beschreiben, wie eigene Regel-YAMLs unter `src/styles/nolte-styles/` landen können, ohne dass weitere Schema-Änderungen nötig werden.
 - Das Paket im eigenen Repo dogfooden, damit Vocabulary-Regressionen lokal auffallen, bevor ein Release gezogen wird.
 - Garantieren, dass jeder akzeptierte Begriff für Leser definiert ist: Jeder `accept.txt`-Eintrag hat in beiden Sprachen einen passenden Glossar-Eintrag, automatisch erzwungen, damit ein Begriff nie undefiniert ausgeliefert wird.
@@ -28,7 +28,7 @@ Diese Spec definiert den Pflegeprozess, damit das ausgelieferte Paket über alle
 
 - Schreiben konkreter Vale-Regel-YAMLs. Sobald die erste Regel landet, bekommt sie eine eigene Spec.
 - Vorgaben für Consumer-seitige `.vale.ini`-Einstellungen wie `MinAlertLevel` oder `IgnoredScopes`.
-- Automatisieren der Release-Kadenz. Das Veröffentlichen eines GitHub-Releases löst bereits den bestehenden Archiv-Workflow aus; diese Spec ändert diesen Ablauf nicht.
+- Automatisieren der Release-Kadenz. Der bestehende Workflow `release-publish.yml` baut das Archiv bereits und hängt es an, bevor er das Release veröffentlicht; diese Spec ändert diesen Ablauf nicht.
 - Definition von Vocabularies für fremde Domänen. Neue Gruppen entstehen über diesen Prozess und werden nicht hier aufgezählt.
 
 ## Anforderungen
@@ -39,7 +39,7 @@ Diese Spec definiert den Pflegeprozess, damit das ausgelieferte Paket über alle
   - Einträge MÜSSEN standardmäßig groß-/kleinschreibungssensitiv sein (z. B. `[Aa]llowlist`, nicht `(?i)allowlist`), damit das Vocabulary falsche Schreibungen weiterhin moniert. Ein vorangestelltes `(?i)`-Flag ist nur dort erlaubt, wo der schreibungssensitive Eintrag `Vale.Terms` ein gewöhnliches englisches Wort melden ließe (z. B. `(?i)PRs?`, `(?i)MUSTs`).
   - Einträge für Produkt- oder Markennamen MÜSSEN die vom Hersteller veröffentlichte kanonische Schreibweise verwenden (z. B. `MkDocs`, `Probot`, `Claude`, `Dependabot`, `Vitest`) und DÜRFEN KEINE Klammer-Klasse wie `[Pp]robot` benutzen, weil Klammer-Klassen abweichende Schreibweisen in Prosa stillschweigend akzeptieren. Für generische englische Wörter, deren Anfangsbuchstabe legitim mit der Satzposition variiert, bleiben Klammer-Klassen korrekt (z. B. `[Aa]llowlist`, `[Ff]rontend`), ebenso für ein Projekt, dessen eigener kanonischer Name kleingeschrieben ist, damit der Name trotzdem einen Satz eröffnen kann (z. B. `[Kk]amerplanter('?s)?`, `[Nn]pm`, `[Mm]ypy`).
   - Jeder Eintrag, der sich auf ein Produkt oder eine Marke bezieht, MUSS vor dem Einchecken gegen die kanonische Upstream-Quelle geprüft werden (README, Logo oder offizieller Styleguide des Projekts). Die PR-Beschreibung MUSS die geprüfte Quelle nennen, damit ein Reviewer die Entscheidung nachvollziehen kann; dasselbe gilt für jede Casing-Änderung und jedes Entfernen.
-  - Jeder Commit, der eine Vocabulary-Gruppe hinzufügt oder entfernt, MUSS im selben Commit `docs/vocabularies.md` und den Abschnitt „Available vocabularies" in `README.md` aktualisieren.
+  - Jeder Commit, der eine Vocabulary-Gruppe hinzufügt oder entfernt, MUSS im selben Commit `docs/{en,de}/vocabularies.md` und den Abschnitt „Available vocabularies" in `README.md` aktualisieren.
   - `src/.vale.ini` (im Archiv ausgeliefert) und die Repo-Root-`.vale.ini` (für Dogfooding) DÜRFEN nur Gruppen referenzieren, die auf der Platte existieren.
   - `accept.txt`-Dateien DÜRFEN ausschließlich Regex-Einträge enthalten — keine Leerzeilen, keine Kommentarzeilen —, weil Vale jede Zeile als Muster interpretiert.
   - Jeder Begriff, den irgendeine `accept.txt` akzeptiert, MUSS in `docs/en/glossary.md` und `docs/de/glossary.md` einen passenden Eintrag haben. Da Einträge Regex sind, „passt" ein Glossar-Eintrag, wenn sein lesbares Lemma auf eine der literalen Formen normalisiert, die der Regex akzeptiert (Kleinschreibung, abschließendes Plural- oder Possessiv-`s` zusammengefasst). Ein Lemma zählt nur dann als Glossar-Eintrag, wenn es auf einer Begriffszeile einer Definitionsliste steht (einer Zeile, die am linken Rand beginnt und deren nächste nicht leere Zeile eine `:`-Definition ist) oder im eigens dafür vorgesehenen Abschnitt zu Beugungs- und Possessivformen unter `### Beugungs- und Possessivformen`; ein Begriff, der an anderer Stelle im Fließtext nur erwähnt wird, erfüllt die Abdeckung nicht. Ein Begriff, dessen einzige Dokumentation in die Definition eines Geschwister-Eintrags gefaltet ist (z. B. `severities` unter `severity`), MUSS in `scripts/glossary_aliases.yml` festgehalten werden, damit das Mapping explizit ist; ein Muster-Eintrag, der kein eigenständiges Lemma ist (z. B. ein numerischer Pin-Bereich), DARF nur über einen begründeten Eintrag in der `ignore`-Liste dieser Datei ausgenommen werden.
@@ -64,8 +64,8 @@ Diese Spec definiert den Pflegeprozess, damit das ausgelieferte Paket über alle
 ## Akzeptanzkriterien
 
 - [ ] Jede in `src/.vale.ini` und der Repo-Root-`.vale.ini` referenzierte Gruppe existiert als Verzeichnis unter `src/styles/config/vocabularies/`.
-- [ ] `docs/vocabularies.md` beschreibt genau die auf der Platte vorhandenen Gruppen — kein überzähliger, kein fehlender Abschnitt.
-- [ ] Die Liste „Available vocabularies" in `README.md` nennt dieselben Gruppen, in derselben Reihenfolge, wie `docs/vocabularies.md`.
+- [ ] `docs/{en,de}/vocabularies.md` beschreibt genau die auf der Platte vorhandenen Gruppen — kein überzähliger, kein fehlender Abschnitt.
+- [ ] Die Liste „Available vocabularies" in `README.md` nennt dieselben Gruppen, in derselben Reihenfolge, wie `docs/{en,de}/vocabularies.md`.
 - [ ] Jede `accept.txt` im Repo enthält ausschließlich nicht-leere Zeilen und keine Kommentare.
 - [ ] Jeder Produkt- oder Markennamen-Eintrag in jeder `accept.txt` trifft die kanonische Upstream-Schreibweise (keine Klammer-Klasse für Marken, außer für ein Projekt mit kleingeschriebenem kanonischem Namen), und der einführende oder ändernde PR nennt die geprüfte Upstream-Quelle.
 - [ ] `vale sync && vale .` läuft im Repo-Root erfolgreich, ausschließlich mit den Vocabularies, die dieses Paket ausliefert.
