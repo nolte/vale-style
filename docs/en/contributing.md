@@ -53,13 +53,13 @@ pip install -r requirements-dev.txt
 pre-commit install
 ```
 
-They run `check-yaml`, `end-of-file-fixer`, and `trailing-whitespace` — the same hooks CI runs via the reusable `nolte/gh-plumbing` pre-commit workflow. Don't skip them.
+They run `check-yaml`, `end-of-file-fixer`, and `trailing-whitespace`, plus three local hooks: `glossary-coverage`, `vocab-terms`, and `glossary-checker-tests` — the same hooks CI runs via the reusable `nolte/gh-plumbing` pre-commit workflow. Don't skip them.
 
 ## Release flow
 
 Releases are cut through GitHub Releases:
 
-1. Release-drafter maintains a draft release on `main` as PRs merge.
+1. Release-drafter maintains a draft release that targets `develop` as PRs merge.
 2. Running `.github/workflows/release-publish.yml` builds `nolte-styles.zip` with `task build`, attests its build provenance, attaches it to the draft, and then publishes the draft. Check a downloaded archive with:
 
     ```sh

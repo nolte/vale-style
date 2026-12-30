@@ -21,6 +21,6 @@ mvp: true
 status: proposed
 ```
 
-Curator agents and external contributors find written rules for accepting or rejecting vocabulary entries instead of guessing; the existing `spec/vocabulary-and-style-curation/{en,de}.md` is taken from `Status: draft` to settled by closing all four Open Questions.
+Curator agents and external contributors find written rules for accepting or rejecting vocabulary entries instead of guessing; the existing `spec/vocabulary-and-style-curation/{en,de}.md` is taken from `Status: draft` to settled by closing all Open Questions.
 
 - [ ] vocabulary-curation-spec

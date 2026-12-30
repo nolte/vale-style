@@ -35,7 +35,7 @@ capabilities:
       elsewhere would split the source of truth from the artefact and
       re-introduce the vocabulary-drift problem the spec exists to
       prevent. Status is `experimental` because the spec ships at
-      `Status: draft` with four Open Questions; R-1 (the MVP item)
+      `Status: draft` with unresolved Open Questions; R-1 (the MVP item)
       promotes it to a settled state.
 
 # Schema for tech_stack: spec/portfolio/tech-stack/ §Per-repository tech-stack block.

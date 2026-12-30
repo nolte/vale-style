@@ -19,7 +19,7 @@ consistency_check:
 ## Description
 
 The `spec/vocabulary-and-style-curation/{en,de}.md` specification ships as
-`Status: draft` and carries four Open Questions that block downstream
+`Status: draft` and carries Open Questions that block downstream
 consumers — curator agents (`prose-vale-curator`, `vocab-drift-audit` from
 `claude-shared`) and reviewers — from citing the spec authoritatively. This
 feature closes those questions: each is either decided and folded into the
@@ -89,7 +89,7 @@ out toward.
   identified first" branch is hard to validate. Mitigation: accept the
   internal-consumer-only path as the working default and defer the
   external-consumer branch until a real consumer appears.
-- **DE/EN drift during the same feature.** Closing four Open Questions in
+- **DE/EN drift during the same feature.** Closing the Open Questions in
   EN while keeping DE structurally in sync is a real chore; a partial
   merge that updates EN but forgets DE breaks `acceptance-6`. Mitigation:
   ship EN and DE changes in the same commit per the existing spec-

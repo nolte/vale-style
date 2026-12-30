@@ -7,7 +7,7 @@ Every term this package's vocabularies accept, defined. Entries are grouped into
 ### Tools, products, and brands
 
 `aiohttp`
-:   Asynchronous HTTP client and server library for Python's asyncio.
+:   Asynchronous HTTP client and server library for Python's `asyncio`.
 
 `Anchore`
 :   Company behind the SBOM generator Syft and other container-security tools.
@@ -1470,7 +1470,7 @@ These terms were contributed from the [`kamerplanter-ha`](https://github.com/nol
 :   Electrical conductivity — a measure of nutrient concentration in a plant's water or substrate.
 
 `EntityDescription`
-:   A Home Assistant dataclass declaring an entity's metadata, so one entity class can serve many data points.
+:   A Home Assistant `dataclass` declaring an entity's metadata, so one entity class can serve many data points.
 
 `fertigation`
 :   Delivering fertiliser dissolved in irrigation water.
@@ -1503,7 +1503,7 @@ These terms were contributed from the [`kamerplanter-ha`](https://github.com/nol
 :   Home Assistant's dashboard and card UI framework.
 
 `mS`
-:   Millisiemens — the unit electrical conductivity (EC) is reported in.
+:   Unit symbol for one thousandth of a siemens — the unit electrical conductivity (EC) is reported in.
 
 `pH`
 :   The acidity or alkalinity of a plant's water or substrate.

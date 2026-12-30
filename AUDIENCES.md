@@ -43,7 +43,7 @@ peripheral). A whole category is marked `none — <reason>` when it does not app
 
 - **nolte (repository maintainer)** — _category_: operator · _surface_: GitHub Releases UI, `Taskfile.yml`, `.github/workflows/release-*` · _expects_: runnable `task build` / `task test` / `task docs`; reproducible release cuts via release-drafter → `release-publish.yml`; predictable SemVer bumps · _status_: `assumed` · _criticality_: primary
   - Open questions: none beyond ordinary release hygiene.
-- **GitHub Actions runners / platform** — _category_: operator · _surface_: workflow YAML, reusable workflows pinned to `nolte/gh-plumbing@v1.1.19` · _expects_: stable pinned versions, deterministic builds, no unpinned actions · _status_: `assumed` · _criticality_: secondary
+- **GitHub Actions runners / platform** — _category_: operator · _surface_: workflow YAML, reusable workflows from `nolte/gh-plumbing`, pinned by commit SHA · _expects_: stable pinned versions, deterministic builds, no unpinned actions · _status_: `assumed` · _criticality_: secondary
   - Open questions: none.
 - **Renovate / Mend bot** — _category_: operator · _surface_: `renovate.json5`, Probot Settings · _expects_: readable dependency definitions, PRs against `develop`, grouped `group:all` updates · _status_: `assumed` · _criticality_: peripheral
   - Open questions: is the Mend dashboard reachable and showing activity for this repo? (verifiable via Renovate-app installation check)
@@ -54,7 +54,7 @@ peripheral). A whole category is marked `none — <reason>` when it does not app
   - Open questions: none.
 - **Claude Code agents / skills** (`prose-vale-curator`, `vocab-drift-audit` from `claude-shared`) — _category_: contributor · _surface_: skill invocations against `src/styles/.../accept.txt`, `.claude/settings.json` permission allowlist · _expects_: writable vocabulary files, PR flow against `develop`, curation specs under `spec/` to ground decisions · _status_: `assumed` · _criticality_: primary
   - Open questions: which skills should be allow-listed without per-call prompts, and which require a confirm step (per `permission-allowlist-maintain`)?
-- **External contributors** — _category_: contributor · _surface_: GitHub PRs, `CONTRIBUTING.md`, issue templates · _expects_: documented accept / reject rules (specs under `spec/`), traceable CI checks (Vale, Trivy, chain-bench, MkDocs `--strict`) · _status_: `assumed` · _criticality_: secondary
+- **External contributors** — _category_: contributor · _surface_: GitHub PRs, `docs/en/contributing.md`, issue templates · _expects_: documented accept / reject rules (specs under `spec/`), traceable CI checks (Vale, Trivy, chain-bench, MkDocs `--strict`) · _status_: `assumed` · _criticality_: secondary
   - Open questions: is external contribution actively solicited, or only opportunistically accepted?
 
 ### Governing parties

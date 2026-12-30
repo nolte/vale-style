@@ -13,7 +13,7 @@ features: [F-1]
 ## Goal
 
 The `spec/vocabulary-and-style-curation/{en,de}.md` specification currently
-ships as `Status: draft` with four Open Questions that block downstream
+ships as `Status: draft` with Open Questions that block downstream
 consumers (curator agents from `claude-shared`, external contributors)
 from citing it authoritatively. This sprint closes those questions so the
 spec becomes a settled reference rather than a draft one. Sprint value is

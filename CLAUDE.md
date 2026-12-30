@@ -61,9 +61,9 @@ mkdocs serve
 
 ## CI and release flow
 
-All heavy lifting is delegated to reusable workflows in `nolte/gh-plumbing` (all pinned to `v1.1.19`):
+All heavy lifting is delegated to reusable workflows in `nolte/gh-plumbing` (pinned by commit SHA with the release tag as a comment; Renovate bumps them):
 
-- `build-static-tests.yaml` — pre-commit, Trivy, chain-bench on every push.
+- `build-static-tests.yaml` — pre-commit, `mkdocs build --strict`, Trivy, and chain-bench on every pull request and on pushes to `develop`.
 - `spelling.yaml` — runs Vale against the PR using this package's own vocab.
 - `release-drafter.yml` + `release-publish.yml` — release-drafter maintains the draft; `release-publish.yml` first calls `reusable-release-archive.yml`, which builds via `task build`, attests the build provenance of `nolte-styles.zip` and attaches it to the draft, and only then publishes. The archive is never attached to an already published release, and the release notes are never rewritten. Version bumps happen by publishing a release, not by editing a file.
 - `release-cd-deliver-docs.yml` — publishes the MkDocs site.
@@ -73,4 +73,4 @@ Renovate config extends the shared `nolte/gh-plumbing` common preset, so depende
 
 ## Pre-commit
 
-`pre-commit install` once; hooks are minimal (`check-yaml`, `end-of-file-fixer`, `trailing-whitespace` for `.md`). Don't skip them — CI re-runs the same hooks via the reusable pre-commit workflow.
+`pre-commit install` once; the hooks are `check-yaml`, `end-of-file-fixer`, `trailing-whitespace`, and the local `glossary-coverage`, `vocab-terms`, and `glossary-checker-tests`. Don't skip them — CI re-runs the same hooks via the reusable pre-commit workflow.
