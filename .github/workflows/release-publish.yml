@@ -28,7 +28,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-archive.yml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-archive.yml@94c5df1f51f86827506525832da86a8ff89a2877 # v4.0.0
     with:
       tag: ${{ inputs.tag }}
       task-target: build
@@ -38,7 +38,7 @@ jobs:
 
   publish:
     needs: archive
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@32b92a0aee7e4cb3da152e496bacb95402f911d7 # v3.1.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-publish.yml@94c5df1f51f86827506525832da86a8ff89a2877 # v4.0.0
     with:
       tag: ${{ needs.archive.outputs.tag }}
       # Publish refuses when the draft target is no longer the commit the
